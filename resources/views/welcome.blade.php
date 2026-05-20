@@ -292,6 +292,36 @@
         <label for="custom_code">Custom code <span style="font-weight:400;color:#888780">(opsional)</span></label>
         <input type="text" id="custom_code" placeholder="contoh: promo-juni" autocomplete="off">
 
+        <div class="utm-toggle" id="utm-toggle" onclick="toggleUtm()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Parameter UTM
+        </div>
+
+        <div class="utm-section" id="utm-section">
+            <div class="utm-grid">
+                <div>
+                    <label for="utm_source">utm_source</label>
+                    <input type="text" id="utm_source" placeholder="instagram">
+                </div>
+                <div>
+                    <label for="utm_medium">utm_medium</label>
+                    <input type="text" id="utm_medium" placeholder="bio">
+                </div>
+                <div>
+                    <label for="utm_campaign">utm_campaign</label>
+                    <input type="text" id="utm_campaign" placeholder="promo-juni">
+                </div>
+                <div>
+                    <label for="utm_content">utm_content</label>
+                    <input type="text" id="utm_content" placeholder="banner-atas">
+                </div>
+            </div>
+            <label for="utm_term">utm_term</label>
+            <input type="text" id="utm_term" placeholder="keyword">
+        </div>
+
         <button class="btn-primary" id="btn-create" onclick="createLink()">Buat shortlink</button>
         <div class="error-msg" id="error-msg"></div>
     </div>
@@ -349,8 +379,8 @@
             utm_source:      document.getElementById('utm_source').value.trim() || undefined,
             utm_medium:      document.getElementById('utm_medium').value.trim() || undefined,
             utm_campaign:    document.getElementById('utm_campaign').value.trim() || undefined,
-            // utm_content:     document.getElementById('utm_content').value.trim() || undefined,
-            // utm_term:        document.getElementById('utm_term').value.trim() || undefined,
+            utm_content:     document.getElementById('utm_content').value.trim() || undefined,
+            utm_term:        document.getElementById('utm_term').value.trim() || undefined,
         };
 
         Object.keys(payload).forEach(k => payload[k] === undefined && delete payload[k]);
@@ -392,8 +422,8 @@
 
         urlEl.href = shortUrl;
         urlEl.textContent = shortUrl;
-        // const utmParts = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']
-        const utmParts = ['utm_source','utm_medium','utm_campaign']
+
+        const utmParts = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']
             .filter(k => payload[k])
             .map(k => `<span>${k}=${payload[k]}</span>`)
             .join(' &middot; ');
@@ -441,8 +471,7 @@
     }
 
     function clearForm() {
-        // ['destination_url','custom_code','utm_source','utm_medium','utm_campaign','utm_content','utm_term']
-        ['destination_url','custom_code','utm_source','utm_medium','utm_campaign']
+        ['destination_url','custom_code','utm_source','utm_medium','utm_campaign','utm_content','utm_term']
             .forEach(id => { document.getElementById(id).value = ''; });
     }
 

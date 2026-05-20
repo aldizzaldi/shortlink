@@ -16,8 +16,8 @@ class ShortlinkController extends Controller
             'utm_source'   => $link->utm_source,
             'utm_medium'   => $link->utm_medium,
             'utm_campaign' => $link->utm_campaign,
-            // 'utm_content'  => $link->utm_content,
-            // 'utm_term'     => $link->utm_term,
+            'utm_content'  => $link->utm_content,
+            'utm_term'     => $link->utm_term,
         ]);
 
         $fullUrl = $link->destination_url;
@@ -46,8 +46,8 @@ class ShortlinkController extends Controller
             'utm_source'      => $request->utm_source,
             'utm_medium'      => $request->utm_medium,
             'utm_campaign'    => $request->utm_campaign,
-            // 'utm_content'     => $request->utm_content,
-            // 'utm_term'        => $request->utm_term,
+            'utm_content'     => $request->utm_content,
+            'utm_term'        => $request->utm_term,
         ]);
 
         return response()->json([
